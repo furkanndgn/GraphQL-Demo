@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		5E9120452E608C350041CA22 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 5E9120442E608C350041CA22 /* Apollo */; };
+		5E9120542E6091AB0041CA22 /* Countries in Frameworks */ = {isa = PBXBuildFile; productRef = 5E9120532E6091AB0041CA22 /* Countries */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		5EC1914E2E5F9911001F8960 /* GraphQL-Demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "GraphQL-Demo.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +41,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5E9120452E608C350041CA22 /* Apollo in Frameworks */,
+				5E9120542E6091AB0041CA22 /* Countries in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +85,8 @@
 			);
 			name = "GraphQL-Demo";
 			packageProductDependencies = (
+				5E9120442E608C350041CA22 /* Apollo */,
+				5E9120532E6091AB0041CA22 /* Countries */,
 			);
 			productName = "GraphQL-Demo";
 			productReference = 5EC1914E2E5F9911001F8960 /* GraphQL-Demo.app */;
@@ -107,6 +116,10 @@
 			);
 			mainGroup = 5EC191452E5F9911001F8960;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5E9120432E608C350041CA22 /* XCRemoteSwiftPackageReference "apollo-ios" */,
+				5E9120522E6091AB0041CA22 /* XCLocalSwiftPackageReference "Countries" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 5EC1914F2E5F9911001F8960 /* Products */;
 			projectDirPath = "";
@@ -335,6 +348,36 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5E9120522E6091AB0041CA22 /* XCLocalSwiftPackageReference "Countries" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Countries;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5E9120432E608C350041CA22 /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apollographql/apollo-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.23.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5E9120442E608C350041CA22 /* Apollo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E9120432E608C350041CA22 /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = Apollo;
+		};
+		5E9120532E6091AB0041CA22 /* Countries */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Countries;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 5EC191462E5F9911001F8960 /* Project object */;
 }
