@@ -6,10 +6,12 @@
 //
 
 import UIKit
+import Combine
 
 final class CountriesViewController: UIViewController {
 
     private let viewModel: CountriesViewModel
+    private var cancellables = Set<AnyCancellable>()
 
     private lazy var tableView: UITableView = {
         let tableView = UITableView()
@@ -31,16 +33,14 @@ final class CountriesViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupView()
+        Task { 
+            await viewModel.fetchCountries()
+            tableView.reloadData()
+        }
     }
 
     private func setupView() {
         title = "Countries"
-
-        viewModel.onUpdate = { [weak self] in
-            DispatchQueue.main.async {
-                self?.tableView.reloadData()
-            }
-        }
 
         view.addSubview(tableView)
 
@@ -52,6 +52,15 @@ final class CountriesViewController: UIViewController {
         ])
 
         viewModel.fetchCountries()
+    }
+
+    private func addSubscribers() {
+        viewModel.$publishedCountries
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                self?.tableView.reloadData()
+            }
+            .store(in: &cancellables)
     }
 }
 

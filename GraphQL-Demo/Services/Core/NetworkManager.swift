@@ -31,3 +31,11 @@ final class NetworkManager {
         .resume()
     }
 }
+
+// MARK: - async/await version
+extension NetworkManager {
+    func fetch(_ request: URLRequest) async throws -> APIResponse<Countries> {
+        let (data, _) = try await URLSession.shared.data(for: request)
+        return try JSONDecoder().decode(APIResponse<Countries>.self, from: data)
+    }
+}

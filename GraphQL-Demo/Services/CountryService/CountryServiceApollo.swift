@@ -9,7 +9,7 @@ import Foundation
 import Apollo
 import Countries
 
-final class CountryServiceApollo: CountryProvider {
+final class CountryServiceApollo {
 
     private let client: ApolloClient
 

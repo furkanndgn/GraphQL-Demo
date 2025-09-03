@@ -14,7 +14,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         window = UIWindow(windowScene: windowScene)
-        let viewModel = CountriesViewModel(countryService: CountryServiceApollo())
+        let viewModel = CountriesViewModel(countryService: CountryService())
         let nav = UINavigationController(rootViewController: CountriesViewController(viewModel))
         window?.rootViewController = nav
         window?.makeKeyAndVisible()
